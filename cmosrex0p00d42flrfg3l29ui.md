@@ -3,6 +3,7 @@ title: "One Prompt, One Design, One App: Claude Code + Figma MCP"
 datePublished: 2026-05-05T15:04:44.717Z
 cuid: cmosrex0p00d42flrfg3l29ui
 slug: one-prompt-one-design-one-app-claude-code-figma-mcp
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/11fa6db6-dc6e-4266-bf74-515c0be45794.png
 tags: ai, react-native, figma, ai-tool, claude, mcp
 
 ---
