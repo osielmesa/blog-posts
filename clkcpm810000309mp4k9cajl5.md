@@ -4,6 +4,7 @@ seoDescription: "Performance issue in react and react native apps. Controlled co
 datePublished: 2023-07-21T15:01:54.085Z
 cuid: clkcpm810000309mp4k9cajl5
 slug: optimising-react-react-native-apps-part-1-controlled-vs-uncontrolled-component
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/71be81a4-6838-423c-96ab-ab9dd480aea1.png
 tags: performance, react-native, reactjs, controlled-and-uncontrolled-components
 
 ---
