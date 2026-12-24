@@ -5,6 +5,7 @@ seoDescription: "Small React Native (RN) demo that has a list of AR file items. 
 datePublished: 2023-06-28T08:03:11.714Z
 cuid: cljffj65e00030aladnygdo02
 slug: creating-an-augmented-reality-viewer-using-native-modules-part-2-ios-swift
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/4f96ea15-4455-4085-ba37-27b9fe06bfca.png
 tags: swift, react-native, augmented-reality, nativemodules
 
 ---
