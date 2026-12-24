@@ -4,6 +4,7 @@ seoDescription: "Analysis about local storage usage in react native based on sec
 datePublished: 2023-07-07T16:29:11.954Z
 cuid: cljsskk9e000u09mqennrcq17
 slug: local-storage-in-react-native
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/51a6c0fb-c362-42d9-915d-3f6607a8e03f.png
 tags: react-native, security, localstorage, sensitive-data
 
 ---
