@@ -5,6 +5,7 @@ seoDescription: "A practical guide to Easy Peasy for React and React Native. Cov
 datePublished: 2026-04-18T17:20:49.913Z
 cuid: cmo4lsfzp006s2cmi0ovzbsuj
 slug: easy-peasy-in-depth
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/1f07fbc9-beea-4849-87f3-c569d9fe36af.png
 tags: react-native, reactjs, redux, state-management, easy-peasy
 
 ---
@@ -142,7 +143,7 @@ No `mapStateToProps`, no `dispatch`, no action creators. Just typed hooks.
 ## Core Concepts
 
 | Concept | Description |
-|---|---|
+| --- | --- |
 | `action` | Synchronous state mutation. Uses Immer under the hood (direct mutations are safe). |
 | `thunk` | Async side effects. Ideal for API calls. Has access to `actions`, `getState`, `injections`. |
 | `computed` | Derived state. Cached and recalculated only when dependencies change. |
@@ -349,6 +350,7 @@ export default analyticsModel;
 ```
 
 The `target` object gives you access to:
+
 - `target.payload` — the payload the original action received
 - `target.type` — the action type string (useful when listening to multiple actions)
 - `target.result` — the return value of the action (for `thunkOn` listening to thunks)
@@ -382,6 +384,7 @@ const tasksModel: TasksModel = {
 ```
 
 The `change` object gives you:
+
 - `change.currentValue` — the new value of the selected state
 - `change.previousValue` — what it was before
 - `change.action` — the action that triggered the change
@@ -418,6 +421,7 @@ It's a pattern similar to event-driven architecture, but fully typed and co-loca
 The best pattern I've used in production is: **Easy Peasy for client state, TanStack Query for server state**. They don't compete — they complement.
 
 The rule is simple:
+
 - Data that lives on the server (fetched from an API, cached, invalidated) → TanStack Query
 - Data that's purely client-side (current user session, UI preferences, navigation state, form draft) → Easy Peasy
 
@@ -593,20 +597,15 @@ test('fetchTasks populates store', async () => {
 
 ## Pros
 
-**1. Minimal boilerplate**
-You define state and logic in one place. No action type constants, no switch reducers, no separate files for each concern.
+**1\. Minimal boilerplate** You define state and logic in one place. No action type constants, no switch reducers, no separate files for each concern.
 
-**2. TypeScript-first**
-`createTypedHooks` gives you full type inference across the entire store. Your IDE will autocomplete both state paths and actions.
+**2\. TypeScript-first**`createTypedHooks` gives you full type inference across the entire store. Your IDE will autocomplete both state paths and actions.
 
-**3. Immer under the hood**
-You can mutate state directly inside `action` handlers — Easy Peasy wraps everything in Immer, so you always get immutable updates without the spread operator noise.
+**3\. Immer under the hood** You can mutate state directly inside `action` handlers — Easy Peasy wraps everything in Immer, so you always get immutable updates without the spread operator noise.
 
-**4. Redux DevTools compatible**
-Because it's Redux under the hood, the Redux DevTools extension works out of the box. Time travel debugging, action history, state snapshots — all available.
+**4\. Redux DevTools compatible** Because it's Redux under the hood, the Redux DevTools extension works out of the box. Time travel debugging, action history, state snapshots — all available.
 
-**5. Built-in persistence**
-The `persist` helper integrates directly into the model. No extra middleware needed:
+**5\. Built-in persistence** The `persist` helper integrates directly into the model. No extra middleware needed:
 
 ```typescript
 import { persist } from 'easy-peasy';
@@ -619,27 +618,21 @@ const tasksModel = persist<TasksModel>({
 });
 ```
 
-**6. Thunks have access to the full store — typed**
-Easy Peasy thunks receive `getState()` (local model), `getStoreState()` (full store), and `getStoreActions()` (typed dispatch for any model) as part of the third argument. All fully typed. This is a meaningful upgrade over Redux Thunk, which only provides an untyped `getState` for the full store with no equivalent of `getStoreActions`.
+**6\. Thunks have access to the full store — typed** Easy Peasy thunks receive `getState()` (local model), `getStoreState()` (full store), and `getStoreActions()` (typed dispatch for any model) as part of the third argument. All fully typed. This is a meaningful upgrade over Redux Thunk, which only provides an untyped `getState` for the full store with no equivalent of `getStoreActions`.
 
 ---
 
 ## Cons
 
-**1. Not ideal for server state**
-Easy Peasy is great for client state (UI state, user preferences, auth tokens). Using thunks to manage loading/error/data for every API call gets repetitive fast. Pairing it with TanStack Query, as covered above, is the right solution.
+**1\. Not ideal for server state** Easy Peasy is great for client state (UI state, user preferences, auth tokens). Using thunks to manage loading/error/data for every API call gets repetitive fast. Pairing it with TanStack Query, as covered above, is the right solution.
 
-**2. Computed values can be tricky to debug**
-`computed` properties are cached and rely on selector functions. If you're not careful about what you select as a dependency, you can end up with stale derived values that are hard to trace.
+**2\. Computed values can be tricky to debug**`computed` properties are cached and rely on selector functions. If you're not careful about what you select as a dependency, you can end up with stale derived values that are hard to trace.
 
-**3. Smaller ecosystem**
-Redux has a massive ecosystem (Redux Toolkit, RTK Query, hundreds of middleware). Easy Peasy's ecosystem is much smaller. If you need advanced patterns (event sourcing, sagas, complex middleware), you may hit a wall.
+**3\. Smaller ecosystem** Redux has a massive ecosystem (Redux Toolkit, RTK Query, hundreds of middleware). Easy Peasy's ecosystem is much smaller. If you need advanced patterns (event sourcing, sagas, complex middleware), you may hit a wall.
 
-**4. Thunks are not cancellable**
-Unlike Redux-Saga or RTK Query, Easy Peasy thunks don't support cancellation. If a component unmounts before a thunk completes, you'll need to handle that manually with an `isMounted` flag or an `AbortController`.
+**4\. Thunks are not cancellable** Unlike Redux-Saga or RTK Query, Easy Peasy thunks don't support cancellation. If a component unmounts before a thunk completes, you'll need to handle that manually with an `isMounted` flag or an `AbortController`.
 
-**5. Increased bundle size**
-Easy Peasy bundles `redux`, `redux-thunk`, `immer`, and `use-sync-external-store` as direct dependencies (v6.1.0). The combined runtime cost is roughly **13–15KB gzipped** — noticeably heavier than lighter alternatives like Zustand (~3KB) or Jotai (~3KB), and comparable to Redux Toolkit (~12KB). For React Native apps this is generally not a concern since the bundle isn't transferred over the wire on every load, but for web apps with performance budgets it's worth factoring in. The main contributor to the size is Immer — which is also responsible for the direct mutation syntax that makes Easy Peasy so ergonomic.
+**5\. Increased bundle size** Easy Peasy bundles `redux`, `redux-thunk`, `immer`, and `use-sync-external-store` as direct dependencies (v6.1.0). The combined runtime cost is roughly **13–15KB gzipped** — noticeably heavier than lighter alternatives like Zustand (~3KB) or Jotai (~3KB), and comparable to Redux Toolkit (~12KB). For React Native apps this is generally not a concern since the bundle isn't transferred over the wire on every load, but for web apps with performance budgets it's worth factoring in. The main contributor to the size is Immer — which is also responsible for the direct mutation syntax that makes Easy Peasy so ergonomic.
 
 ---
 
@@ -656,6 +649,7 @@ If you have any corrections or suggestions, they're more than welcome. Happy cod
 ---
 
 *Resources:*
+
 - [Easy Peasy docs](https://easy-peasy.dev/)
 - [TanStack Query docs](https://tanstack.com/query/latest)
 - [Axios docs](https://axios-http.com/)
