@@ -4,6 +4,7 @@ seoDescription: "React and React Native questions and answers"
 datePublished: 2023-07-10T17:25:58.902Z
 cuid: cljx4x52u000s0algg2h48avm
 slug: 12-react-and-react-native-questions-and-answers-3rd-post
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/03f9b151-53e2-49ad-8ccc-4b752222c3e2.png
 tags: react-native, questions, reactjs
 
 ---
