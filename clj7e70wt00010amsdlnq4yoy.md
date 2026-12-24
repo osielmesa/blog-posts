@@ -5,6 +5,7 @@ seoDescription: "This React Native demo shows AR assets in Augmented Reality usi
 datePublished: 2023-06-22T17:03:36.029Z
 cuid: clj7e70wt00010amsdlnq4yoy
 slug: creating-an-augmented-reality-viewer-using-native-modules-part-1-android
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/cd4cbbe3-437b-41fd-8dc8-e048ef600ddb.png
 tags: react-native, android, augmented-reality, sceneviewer, nativemodules
 
 ---
