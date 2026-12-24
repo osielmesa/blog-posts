@@ -5,6 +5,7 @@ seoDescription: "12 common questions and answers of react and react-native with 
 datePublished: 2023-06-25T15:06:56.688Z
 cuid: cljbkck6o000m09l72s30e8l4
 slug: 12-react-and-react-native-questions-and-answers-2nd-post
+cover: https://cdn.hashnode.com/uploads/covers/649161dbb3d658f7e8f31d6c/cc8cbffd-5ccc-411c-aaa9-0e6d13ea6e8e.png
 tags: react-native, reactjs
 
 ---
